@@ -8,7 +8,7 @@
 
 ## Resilience
 - [ ] Rehearse a container restore from vzdump
-- [ ] Offsite, encrypted backup copy (3-2-1)
+- [X] Offsite, encrypted backup copy (3-2-1)
 - [X] ZFS mirror for the data drive
 - [X] Planned reboot test: every container and service returns unattended
 
