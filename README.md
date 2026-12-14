@@ -80,7 +80,9 @@ flowchart TB
 | 100 | `jellyfin` | Media server with GPU transcoding, Tailscale, HTTPS |
 | 101 | `files` | Samba share so the library appears in macOS Finder |
 | 102 | `pihole` | DNS ad/tracker blocking for my own devices via Tailscale DNS |
-| 103 | `apps` | Podman host: Cockpit, Uptime Kuma, Homepage |
+| 103 | `apps` | Podman host: Cockpit, Uptime Kuma, Homepage, Searxng, mosquito, VaultWarden |
+| 104 | `VM104` | Virtual Gaming Machine: Bazzite bound to gpu |
+| 105 | `HomeAssistant` | HomeAssistant working with mosquito (103) to use bluetooth automation |
 
 More detail: [docs/architecture.md](docs/architecture.md)
 
