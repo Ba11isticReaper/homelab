@@ -5,13 +5,14 @@
 | Component | Detail |
 |---|---|
 | Motherboard | ASRock (UEFI), VT-x and VT-d enabled |
-| CPU | 4 threads |
+| CPU | 4 cores, 8 threads |
 | RAM | 16 GB DDR3 |
 | Boot / VM storage | 500 GB SATA SSD (Proxmox + container disks) |
-| Data drive | 4 TB HGST Ultrastar 7200 rpm HDD |
-| Backup drive | 1 TB WD external USB drive (exFAT, readable on any computer) |
-| GPU | NVIDIA GTX 1060 3 GB (Pascal) |
-| NIC | Intel e1000e gigabit, wired to a switch |
+| Data drive | 2x8 TB Seagate 7200 rpm HDD in ZFS |
+| Backup drive large | 4 TB HGST Ultrastar 7200 rpm HDD |
+| Backup drive small | 1 TB WD external USB drive (exFAT, readable on any computer) |
+| GPU | NVIDIA GTX 1660 6 GB (Turing) |
+| NIC | TP-Link 2.5GB PCIe Network Card, wired to a switch |
 
 ## Software
 
@@ -21,10 +22,18 @@
 
 ## Storage layout
 
+Use lsblk
+
 ```
 SSD (local / local-lvm)
   Proxmox OS
   container root disks (thin provisioned)
+
+2x8 TB HDD, zfs, uses tank, mirror 0
+  tank/
+    media/    header, follows old 4 TB HDD format
+    library/  follows file system below, unchanged
+    immich/   immich, two current users, photo backups
 
 4 TB HDD, ext4, Proxmox "Directory" storage named media -> /mnt/pve/media
   library/
@@ -34,6 +43,8 @@ SSD (local / local-lvm)
     Family/    home videos and photos
   dump/        weekly Proxmox container backups (vzdump)
   _incoming/   staging area for files still being written (outside every library)
+
+**Still holds live data, primary storage exists in tank**
 
 1 TB USB, exFAT -> /mnt/backup (mounted by UUID, nofail)
   Family/          nightly copy
@@ -99,14 +110,13 @@ read everything while only the file-share container can write. Samba's
 ## Media serving
 
 - **Libraries:** Shows, Movies, Music, Family (home videos), each with
-  per-user access. Family members see only the libraries assigned to them.
-- **Transcoding:** NVIDIA NVENC on the GTX 1060. Verified in a transcode log:
-  `Stream #0:0 -> #0:0 (h264 (native) -> h264 (h264_nvenc))`, with audio copied
-  untouched.
+  per-user access. Family members see only the libraries assigned to them
+  for continued legal compliance (e.i. Family (home videos) shared only)
+- **Transcoding:** Done via software
 - **Music:** tagged with MusicBrainz Picard (MusicBrainz IDs, cover art),
   synced lyrics stored as `.lrc` sidecar files, real-time library monitoring.
 - **Clients:** Jellyfin app on Fire TV; Finamp on iPhone with CarPlay
-  (transcoding to AAC for reliable background playback); Feishin on desktop.
+  (transcoding to AAC for reliable background playback).
 
 ## Monitoring and dashboard
 
@@ -116,13 +126,14 @@ read everything while only the file-share container can write. Samba's
   is down" from "the remote path is down."
 - **Homepage** shows live widgets for Jellyfin, Pi-hole, Proxmox, and Uptime
   Kuma, each through its own credential.
+- **Homarr** now Firefox default webpage with apps for commonly used applications
 
 ## Backups
 
 | What | How | When | Where |
 |---|---|---|---|
 | Family, Music | `rsync -rt` (no `--delete`) | nightly, 03:30 | USB drive |
-| All containers | Proxmox vzdump, snapshot mode, zstd, keep last 4 | weekly, Sunday 02:00 | 4 TB HDD |
+| All containers | Proxmox vzdump, snapshot mode, zstd, keep last 4 | weekly, Sunday 02:00 | /tank and 4 TB HDD |
 | Container backups | `rsync -rt` | nightly, 03:30 | USB drive |
 
 The nightly job is a systemd service + timer (`Persistent=true`, so a missed
@@ -130,6 +141,6 @@ run happens at next boot). The script refuses to run if the USB drive isn't
 mounted, which prevents it from silently filling the SSD. See
 [configs/host](../configs/host).
 
-Known gaps (no offsite copy, no RAID, restore not yet rehearsed) are tracked in
+Known gaps (no offsite copy, restore not yet rehearsed) are tracked in
 [security.md](security.md) and [roadmap.md](roadmap.md).
 
