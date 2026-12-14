@@ -1,5 +1,13 @@
 # Roadmap
 
+## Apps to Replace
+- [ ] Life360
+- [ ] Live TV
+- [ ] iMessage (LoRa)
+- [ ] YouTube sign in
+- [ ] SmartHealth
+- [ ] Discord/Reddit
+
 ## Security hardening
 - [X] Tailscale: MFA on the identity provider, Tailnet Lock, and ACLs limiting
       shared users to the Jellyfin ports
