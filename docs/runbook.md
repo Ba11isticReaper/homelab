@@ -12,6 +12,8 @@ unless noted.
 | `root@files` | CT 101 |
 | `root@pihole` | CT 102 |
 | `root@apps` | CT 103 |
+| `rootOn104@bazzite` | VM 104 |
+| `root@HomeAssistant` | VM 105 |
 
 `pct` only exists on the host. `pct enter <id>` opens a shell in a container;
 `exit` leaves it.
