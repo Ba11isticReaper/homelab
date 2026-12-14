@@ -7,6 +7,7 @@
 - [ ] YouTube sign in
 - [ ] SmartHealth
 - [ ] Discord/Reddit
+- [ ] File Sharing (Google Docs, iCloud)
 
 ## Security hardening
 - [X] Tailscale: MFA on the identity provider, Tailnet Lock, and ACLs limiting
