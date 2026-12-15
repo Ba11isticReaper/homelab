@@ -6,16 +6,41 @@ Replace bracketed values with your own.
 
 TL:DR
 
-```
+
 Developer mode: About > Fire TV > Click 7 times
 
+To Connect
+```
 adb connect <firestick-ip>:5555
-
+```
 If "No route to host" issue:
+```
 adb disconnect
 adb kill-server
+```
+List:
+```
+adb shell ps -A
+PIDs:
+adb shell ps -A | grep -i <keyword>
+```
 
-
+Kill Single Target:
+```
+adb shell pidof <package>        # get its PID
+adb shell kill <pid>             # terminate it
+```
+Semi-kill
+```
+Prefered: adb shell pm uninstall --user 0 <package>
+If error: adb shell pm disable-user --user 0 <package>
+```
+Batch kill:
+```
+for p in <package1> <package2> <package3>; do
+  echo "== $p"
+  adb shell pm uninstall --user 0 $p || adb shell pm disable-user --user 0 $p
+done
 ```
 
 Prerequisites
