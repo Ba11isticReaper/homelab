@@ -20,9 +20,19 @@ adb kill-server
 ```
 List:
 ```
+adb devices
 adb shell ps -A
 PIDs:
 adb shell ps -A | grep -i <keyword>
+```
+List Focusing:
+```
+Telemetry: adb shell ps -A | grep -iE 'acr|metrics|adep|usagestats|logan|perfc|deeplink'
+Amazon Core: adb shell ps -A | grep -i 'amazon'
+Android System Floor: adb shell ps -A | grep -iE 'system_server|zygote|surfaceflinger|servicemanager|logd'
+Alexa Voice: adb shell ps -A | grep -iE 'alexa|ivona'
+Discover / Casting: adb shell ps -A | grep -iE 'dial|whisper|cast|fling'
+Media Playback: adb shell ps -A | grep -iE 'jellyfin|media|exoplayer|codec'
 ```
 
 Kill Single Target:
