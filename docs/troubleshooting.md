@@ -394,3 +394,34 @@ accident — then rerun the identical pull command.
 Lesson: when a redirect fails, inspect the destination before blaming the
 network chain. Prefer `rmdir` over `rm -rf` whenever the target is supposed to
 be empty; the refusal is a free safety check.
+
+
+---
+
+## 17. Samba not connecting from Mac
+
+**Symptom:** FILES still present in Finder but not allowing for connection
+with no prompt to update or change it
+
+**Investigation (bottom-up):**
+- Running commands `nc -vz <CT101-LAN-IP> 445` and `nc -vz <CT101-LAN-IP> 139`
+  showed all connections good
+- Container still alive and running fine according to
+  `pct exec 101 -- systemctl status smbd`
+- `pct exec 101 -- systemctl restart smbd nmbd`
+  and `pct exec 101 -- journalctl -u smbd -n 30 --no-pager` show no mangled
+  config
+- Recon password with `pct exec 101 -- pdbedit -L -v` and reset with
+  `pct exec 101 -- smbpasswd -a <youruser>`
+- Ran `sudo pkill -f netfs    2>/dev/null` and 
+  `sudo pkill -f smbfs    2>/dev/null` on Mac
+
+
+**Root cause:** The permissions under KeychainAccess had gone stale.
+
+**Fix:** Manually refreshing and reauthenticating worked to fix the issue.
+
+**Lesson:** Ensure server stability, then check client permissions.
+
+---
+
