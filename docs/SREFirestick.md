@@ -4,6 +4,20 @@ From factory-reset "Welcome to FireOS" to a debloated, DNS-filtered, monitored F
 Written from a working session on a Fire TV stick on a network with Pi-hole at IP. 
 Replace bracketed values with your own.
 
+TL:DR
+
+```
+Developer mode: About > Fire TV > Click 7 times
+
+adb connect <firestick-ip>:5555
+
+If "No route to host" issue:
+adb disconnect
+adb kill-server
+
+
+```
+
 Prerequisites
 
     Pi-hole running and reachable from the LAN (verify with nslookup amazon.com <pihole-ip> from any device)
