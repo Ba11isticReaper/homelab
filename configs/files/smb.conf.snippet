@@ -17,3 +17,9 @@
    # Not used: "veto files = /.DS_Store/" made Finder abort whole copies.
    # .DS_Store creation is disabled on the Mac instead:
    #   defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+
+[ai-workspace]
+    path = /tank/ai-workspace
+    valid users = <samba-user>
+    read only = no
+    force user = <samba user>
