@@ -158,4 +158,4 @@ Server changed smth and need to remount tank? No problem:
 | mount -a | if mount /tank complains about fstab |
 | findmnt /tank | see if mount worked |
 | df -h | show mounts and % usage |
-| "du -h --max-depth=1 /tank | sort -hr | head -15" | see file sizes |
+| du -h --max-depth=1 /tank \| sort -hr \| head -15 | see file sizes |
