@@ -148,3 +148,14 @@ Rules of the road:
 - Add a `# pulled from CT 103 on YYYY-MM-DD` comment when staleness matters.
 - Beware `pct push` vs `pct pull` late at night: push overwrites the live
   config.
+
+Server changed smth and need to remount tank? No problem:
+
+| Command | Purpose |
+|---|---|
+| lsblk | See what's mounted
+| mount /tank | To mount tank, replace if mounting smth else |
+| mount -a | if mount /tank complains about fstab |
+| findmnt /tank | see if mount worked |
+| df -h | show mounts and % usage |
+| "du -h --max-depth=1 /tank | sort -hr | head -15" | see file sizes |
